@@ -9,7 +9,7 @@ const defaults = {
   name: "Nama Anda", role: "Creative Professional & Developer",
   bio: "Saya membuat pengalaman digital yang fungsional, sederhana, dan bermakna.",
   location: "Bandung, Indonesia", focus: "Digital & Kreatif",
-  email: "hello@example.com", whatsapp: "62895428140194",
+  email: "rzkkbrmlnn@gmail.com", whatsapp: "62895428140194",
   availability: "TERBUKA UNTUK PELUANG BARU",
   intro: "Membangun ide menjadi sesuatu yang nyata melalui kreativitas, ketelitian, dan proses yang konsisten.",
   about: "Saya percaya hasil yang baik datang dari rasa ingin tahu, kemauan belajar, dan perhatian terhadap detail. Website ini menjadi tempat untuk mengenal saya dan melihat beberapa karya yang pernah saya kerjakan.",
