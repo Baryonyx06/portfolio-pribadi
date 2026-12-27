@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio pribadi dan karya profesional.">
+  <title>Portfolio Pribadi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">P</span><span id="brand-name">PORTFOLIO</span></a>
+    <nav class="nav-links">
+      <a href="#about">Tentang</a><a href="#work">Karya</a><a href="#contact">Kontak</a>
+    </nav>
+    <a class="nav-cta" id="nav-contact" href="#contact">Hubungi saya <span>↗</span></a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span><span id="availability">TERBUKA UNTUK PELUANG BARU</span></div>
+        <p class="overline">HALO, SAYA</p>
+        <h1 id="hero-name">Nama Anda<span class="accent">.</span></h1>
+        <h2 id="hero-role">Creative Professional &amp; Developer</h2>
+        <p class="hero-description" id="hero-bio">Saya membuat pengalaman digital yang fungsional, sederhana, dan bermakna.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">Lihat karya <span>↗</span></a>
+          <a class="button button-ghost" href="#contact">Hubungi saya</a>
+        </div>
+        <div class="hero-meta"><span>BERBASIS DI <b id="location">INDONESIA</b></span><span class="meta-line"></span><span>PORTFOLIO PERSONAL</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="portrait-frame">
+          <img id="profile-image" src="assets/profile-placeholder.svg" alt="Foto profil">
+          <div class="portrait-overlay"></div>
+          <div class="portrait-caption"><span>PERSONAL PORTFOLIO</span><b id="portrait-name">YOUR NAME</b></div>
+          <div class="portrait-index">01 / 04</div>
+        </div>
+        <div class="floating-note"><span class="note-icon">✳</span><span>Berpikir kreatif.<br><b>Bekerja dengan tujuan.</b></span></div>
+      </div>
+    </section>
+
+    <section class="intro-strip section-wrap">
+      <span>01 — INTRODUKSI</span>
+      <p id="intro-text">Membangun ide menjadi sesuatu yang nyata melalui kreativitas, ketelitian, dan proses yang konsisten.</p>
+    </section>
+
+    <section class="content-section section-wrap" id="about">
+      <div class="section-heading"><div><span class="section-kicker">01 / TENTANG SAYA</span><h2>Kenali <span class="muted">saya lebih dekat.</span></h2></div><span class="heading-side">SEDIKIT CERITA, BANYAK KEMUNGKINAN.</span></div>
+      <div class="about-grid">
+        <div class="about-main"><p id="about-description">Saya percaya hasil yang baik datang dari rasa ingin tahu, kemauan belajar, dan perhatian terhadap detail. Website ini menjadi tempat untuk mengenal saya dan melihat beberapa karya yang pernah saya kerjakan.</p></div>
+        <div class="about-facts">
+          <div><span>LOKASI</span><b id="about-location">Bandung, Indonesia</b></div>
+          <div><span>FOKUS</span><b id="about-focus">Digital &amp; Kreatif</b></div>
+          <div><span>EMAIL</span><b id="about-email">hello@example.com</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-wrap" id="work">
+      <div class="section-heading"><div><span class="section-kicker">02 / PORTOFOLIO</span><h2>Karya pilihan<span class="accent">.</span></h2></div><span class="heading-side">KUMPULAN PROYEK &amp; EKSPERIMEN</span></div>
+      <div class="project-grid" id="project-grid">
+        <div class="empty-state">Karya akan ditampilkan di sini.</div>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <span class="section-kicker">03 / KONTAK</span>
+      <h2>Ada ide menarik?<br><span class="muted">Mari mulai percakapan.</span></h2>
+      <p>Sampaikan kebutuhan atau ajakan kolaborasi melalui WhatsApp.</p>
+      <a class="button button-primary contact-button" id="whatsapp-link" href="#" target="_blank" rel="noopener">Mulai chat WhatsApp <span>↗</span></a>
+      <div class="contact-bottom"><span id="contact-name">NAMA ANDA</span><a id="email-link" href="mailto:hello@example.com">hello@example.com</a></div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>© <span id="year"></span> <span id="footer-name">PORTFOLIO</span></span><span>DIBUAT DENGAN TUJUAN &amp; KREATIVITAS</span><a href="#home">KEMBALI KE ATAS ↑</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
