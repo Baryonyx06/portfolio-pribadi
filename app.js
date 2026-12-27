@@ -9,7 +9,7 @@ const defaults = {
   name: "Nama Anda", role: "Creative Professional & Developer",
   bio: "Saya membuat pengalaman digital yang fungsional, sederhana, dan bermakna.",
   location: "Bandung, Indonesia", focus: "Digital & Kreatif",
-  email: "hello@example.com", whatsapp: "6281234567890",
+  email: "hello@example.com", whatsapp: "62895428140194",
   availability: "TERBUKA UNTUK PELUANG BARU",
   intro: "Membangun ide menjadi sesuatu yang nyata melalui kreativitas, ketelitian, dan proses yang konsisten.",
   about: "Saya percaya hasil yang baik datang dari rasa ingin tahu, kemauan belajar, dan perhatian terhadap detail. Website ini menjadi tempat untuk mengenal saya dan melihat beberapa karya yang pernah saya kerjakan.",
@@ -17,7 +17,7 @@ const defaults = {
 };
 function setText(id, value) { const el = document.getElementById(id); if (el) el.textContent = value || ""; }
 function setImage(id, url) { const el = document.getElementById(id); if (el && url) el.src = url; }
-function safeWhatsApp(number) { return "https://wa.me/" + String(number || "").replace(/\D/g, ""); }
+function safeWhatsApp(number) { return "https://wa.me/62895428140194" + String(number || "").replace(/\D/g, ""); }
 function renderProfile(data = {}) {
   const d = {...defaults, ...data};
   setText("brand-name", d.name.toUpperCase());
