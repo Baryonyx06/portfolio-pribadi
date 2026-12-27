@@ -4,5 +4,5 @@
 window.APP_CONFIG = {
   SUPABASE_URL: "https://ixqbxmjgybbuuhhyfmzt.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_Y5zYkdxsv3P-dK-ecms69w_LGGamsA-",
-  WHATSAPP_NUMBER: "628xxxxxxxxxxxx"
+  WHATSAPP_NUMBER: "62895428140194"
 };

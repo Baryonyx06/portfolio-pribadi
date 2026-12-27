@@ -47,13 +47,83 @@ async function loadProfile() {
   const {data,error}=await db.from("site_content").select("content").eq("id",1).maybeSingle();
   if(error){message("dashboard-message",error.message);return;}
   const d=data?.content||{};
+  const preview = $("profile-preview");
+if (preview) {
+  preview.src = d.profile_image || "assets/profile-placeholder.svg";
+}
+const profileFileInput = document.querySelector(
+  '#profile-form input[name="profile_image_file"]'
+);
+
+if (profileFileInput) {
+  profileFileInput.addEventListener("change", () => {
+    const file = profileFileInput.files[0];
+    if (!file) return;
+
+    const preview = $("profile-preview");
+    if (preview) {
+      preview.src = URL.createObjectURL(file);
+    }
+  });
+}
   const form=$("profile-form");
   Object.keys(d).forEach(k=>{if(form.elements[k])form.elements[k].value=d[k]??"";});
 }
-$("profile-form").addEventListener("submit",async e=>{
-  e.preventDefault();const d=formObject(e.currentTarget);delete d.image_file;
-  const {error}=await db.from("site_content").upsert({id:1,content:d});
-  message("dashboard-message",error?error.message:"Profil berhasil disimpan.");
+$("profile-form").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const d = formObject(form);
+  delete d.profile_image_file;
+
+  const file = form.elements.profile_image_file.files[0];
+
+  if (file) {
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+      return message("dashboard-message", "Format foto harus JPG, PNG, atau WebP.");
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      return message("dashboard-message", "Ukuran foto maksimal 2 MB.");
+    }
+
+    const ext = file.type.split("/")[1].replace("jpeg", "jpg");
+    const path = `profile/${crypto.randomUUID()}.${ext}`;
+
+    const { error: uploadError } = await db.storage
+      .from("portfolio-images")
+      .upload(path, file, {
+        upsert: true,
+        contentType: file.type
+      });
+
+    if (uploadError) {
+      return message("dashboard-message", "Upload gagal: " + uploadError.message);
+    }
+
+    const { data: publicData } = db.storage
+      .from("portfolio-images")
+      .getPublicUrl(path);
+
+    d.profile_image = publicData.publicUrl;
+  }
+
+  const { error } = await db
+    .from("site_content")
+    .upsert({ id: 1, content: d });
+
+  if (error) {
+    return message("dashboard-message", "Gagal menyimpan profil: " + error.message);
+  }
+
+  const preview = $("profile-preview");
+  if (preview) {
+    preview.src = d.profile_image || "assets/profile-placeholder.svg";
+  }
+
+  message("dashboard-message", "Profil dan foto berhasil disimpan.");
 });
 $("project-form").addEventListener("submit",async e=>{
   e.preventDefault();const form=e.currentTarget;const d=formObject(form);
