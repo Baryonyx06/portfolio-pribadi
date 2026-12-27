@@ -17,7 +17,10 @@ const defaults = {
 };
 function setText(id, value) { const el = document.getElementById(id); if (el) el.textContent = value || ""; }
 function setImage(id, url) { const el = document.getElementById(id); if (el && url) el.src = url; }
-function safeWhatsApp(number) { return "https://wa.me/" + String(number || "").replace(/\D/g, ""); }
+function safeWhatsApp(number) {
+  const cleanNumber = String(number || "").replace(/\D/g, "");
+  return "https://wa.me/" + cleanNumber;
+}
 function renderProfile(data = {}) {
   const d = {...defaults, ...data};
   setText("brand-name", d.name.toUpperCase());
