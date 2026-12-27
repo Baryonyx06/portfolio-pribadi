@@ -17,10 +17,7 @@ const defaults = {
 };
 function setText(id, value) { const el = document.getElementById(id); if (el) el.textContent = value || ""; }
 function setImage(id, url) { const el = document.getElementById(id); if (el && url) el.src = url; }
-function safeWhatsApp(number) {
-  const cleanNumber = String(number || "").replace(/\D/g, "");
-  return "https://wa.me/" + cleanNumber;
-}
+function safeWhatsApp(number) { return "https://wa.me/" + String(number || "").replace(/\D/g, ""); }
 function renderProfile(data = {}) {
   const d = {...defaults, ...data};
   setText("brand-name", d.name.toUpperCase());
@@ -41,7 +38,7 @@ function renderProfile(data = {}) {
   const email = document.getElementById("email-link");
   if (email) email.href = "mailto:" + d.email;
   const wa = document.getElementById("whatsapp-link");
-  const number = d.whatsapp || cfg.WHATSAPP_NUMBER;
+  const number = cfg.WHATSAPP_NUMBER || d.whatsapp;
   if (wa) wa.href = safeWhatsApp(number);
   setImage("profile-image", d.profile_image);
 }
